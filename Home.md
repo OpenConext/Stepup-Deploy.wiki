@@ -10,7 +10,6 @@ Documentation Index
 - [Design Documentation](DesignDocumentation) ...
 - [License and Copyright](LicenseAndCopyright)
 - [OpenConext EngineBlock Configuration](OpenConextEngineBlockConfiguration)
-- 
 
 Related Repositories
 --------------------
