@@ -1,6 +1,6 @@
 Welcome to the OpenConext Stepup wiki!
 
-This wiki contains an overview of OpenConext Stepup. Following the [documentation policy](DocumentationPolicy.md), documentation that has a close relationship to one of the components is kept in the repository of that component.
+This wiki contains an overview of OpenConext Stepup. Following the [documentation policy](DocumentationPolicy), documentation that has a close relationship to one of the components is kept in the repository of that component.
 
 
 Documentation Index
