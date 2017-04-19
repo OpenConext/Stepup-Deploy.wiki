@@ -6,10 +6,10 @@ This wiki contains an overview of OpenConext Stepup. Following the [documentatio
 Documentation Index
 -------------------
 
-- [Application Flows](ApplicationFlows/ApplicationFlows.md) ...
-- [Design Documentation](DesignDocumentation/DesignDocumentation.md) ...
-- [License and Copyright](LicenseAndCopyright.md)
-- [OpenConext EngineBlock Configuration](OpenConextEngineBlockConfiguration.md)
+- [Application Flows](ApplicationFlows) ...
+- [Design Documentation](DesignDocumentation) ...
+- [License and Copyright](LicenseAndCopyright)
+- [OpenConext EngineBlock Configuration](OpenConextEngineBlockConfiguration)
 - 
 
 Related Repositories
