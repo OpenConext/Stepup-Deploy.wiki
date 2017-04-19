@@ -6,21 +6,21 @@ Login
 
 The basic login sequence that dictates which flow the users enters automatically based on the available data.
 
-![SS-login](SS-login.png)
+![SS-login](ApplicationFlows/SS-login.png)
 
 Second Factor Registration
 --------------------------
 
 The flow that allows the user to start the Second Factor registration process.
 
-![SS-2ndfactor](SS-2ndfactor.png)
+![SS-2ndfactor](ApplicationFlows/SS-2ndfactor.png)
 
 Second Factor Revocation
 ------------------------
 
 This flow illustrates the steps to be taken when the user is shown the Second Factor overview page and opts to revoke a token
 
-![ss-revoke-token](ss-revoke-token.png)
+![ss-revoke-token](ApplicationFlows/ss-revoke-token.png)
 
 Registration Authority
 ----------------------
@@ -35,6 +35,6 @@ The Proof of Possession is given by performing a challenge-response cycle for th
 
 The identity is verified when the Registration Authority has verified the valid Identity Document (passport, EU drivers license...) with the physical presence of the registrant and enter the document type and (partial) document number.
 
-![ra-vetting](ra-vetting.png)
+![ra-vetting](ApplicationFlows/ra-vetting.png)
 
 
