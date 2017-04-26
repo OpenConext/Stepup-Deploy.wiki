@@ -35,4 +35,4 @@ Note: this applies when incorporating third party code in the repository, this d
   - the name of the project;
   - from where you got the code
   - what license applies
-* Respect the license of the code, it might impose additional requirement. Please discuss any doubts / questions you may have.
+* Respect the license of the code, it might impose additional requirements. Please discuss any doubts / questions you may have.
