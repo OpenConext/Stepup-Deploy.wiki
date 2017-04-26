@@ -1,5 +1,8 @@
-All new source code is to be licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). When creating a new component include this license with the component in its repository in a LICENSE.txt file.
+# Add a license to the repository
 
+All new source code is to be licensed under the [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). When creating a new component include this license with the component in the root of its repository in a LICENSE file.
+
+# Copyright and license each file
 Include a reference to the license and include a SURFnet copyright (when SURFnet pays for your work, when in doubt ask). See below for an example copyright statement:
 
 ```
