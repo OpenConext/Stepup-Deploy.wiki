@@ -284,11 +284,23 @@ At first, OpenConext-Stepup was to be backed by a classic Doctrine ORM setup wit
 
 Currently, all projections are managed using Doctrine ORM. Doctrine ORM is a familiar tool to many PHP developers and facilitates creation and maintenance of projections. Should the read side become a performance bottleneck, this is the first candidate for a refactoring to Doctrine DBAL.
 
+_Added 2017-05-04, DvR_  
+For event replay, both full and partial, the ORM is a bottleneck. For functional reasons, projections must be immediately consistent. This means that for an event that causes changes in projections, those projections must be updated in the same transaction as the event. The UnitOfWork that Doctrine uses, tries to optimize by batching inserts, updates and deletes, first executing all inserts, then updates and then deletes. This can however cause conflicts, as a simple example: 
+
+1. event 1 causes projection A to insert `<something>` 
+1. event 2 causes projection A to delete that same `<something>`
+1. event 3 causes projection A to insert that same `<something>`
+
+The UoW then optimizes that to insert, insert, delete, which can cause a duplicate key conflict. Because of this, each event during a full replay must run in it's own transaction. This significantly slows down replays, which will become a problem in the future. The problem can be resolved by the removal of the ORM integrations for projections, see [Pivotal#138363619](https://www.pivotaltracker.com/story/show/138363619).
+
+Furthermore, the event replay tooling for full replays was aimed at and tooled for development, not full replays of production data. This has been corrected by adding a replay mechanism that allows selection of which events to replay, through which projectors. Those projectors should be 1-off projectors: projectors intended for a migration, not for continuous use. This allows for replays that can migrate projections, introduce new projections, etc.  
+_end of addition_
+
 ### Command pipeline
 
 The aforementioned projections facilitate the read side of CQRS. The command pipeline facilitates the write side.
 
-Before commands are handled (translated into actions on the domain), it must be ensured that the executing party is authorised to execute the command, that the command is filled out and contain the proper types of information. After a command is handled, the events emitted from the domain must be dispatched to listeners, like projectors.
+Before commands are handled (translated into actions on the domain), it must be ensured that the executing party is authorized to execute the command, that the command is filled out and contain the proper types of information. After a command is handled, the events emitted from the domain must be dispatched to listeners, like projectors.
 
 These four concerns are have been assigned to as many stages and have been composed into a pipeline. Each stage can discard or transform a command. Should additional logic be concerned with the handling of commands, a stage can be inserted or replaced at the required position in the pipeline through configuration.
 
@@ -375,7 +387,7 @@ $result->getErrror();
 ```
 The library takes care of all the logging and error handling, ensuring that only in exceptional cases where the library fails exceptions are thrown to be handled by the consumer of the library.
 
-echnology
+Technology
 =========
 
 Libraries and Frameworks
