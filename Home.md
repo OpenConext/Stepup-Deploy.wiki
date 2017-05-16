@@ -1,15 +1,15 @@
 Welcome to the OpenConext Stepup wiki!
 
-This wiki contains an overview of OpenConext Stepup. Following the [documentation policy](DocumentationPolicy), documentation that has a close relationship to one of the components is kept in the repository of that component.
+This wiki contains an overview of OpenConext Stepup. Following the [documentation policy](Documentation-Policy), documentation that has a close relationship to one of the components is kept in the repository of that component.
 
 
 Documentation Index
 -------------------
 
-- [Application Flows](ApplicationFlows) ...
-- [Design Documentation](DesignDocumentation) ...
-- [License and Copyright](LicenseAndCopyright)
-- [OpenConext EngineBlock Configuration](OpenConextEngineBlockConfiguration)
+- [Application Flows](Application-Flows) ...
+- [Design Documentation](DesignDocumentation/index.md) ...
+- [License and Copyright](License-And-Copyright)
+- [OpenConext EngineBlock Configuration](OpenConext-EngineBlock-Configuration)
 
 Related Repositories
 --------------------

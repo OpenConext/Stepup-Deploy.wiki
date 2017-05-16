@@ -23,7 +23,7 @@ The Self Service, Registration Authority and the Gateway are publicly accessible
 
 The following image illustrates the application topology within the Step-up platform.
 
-![application overview](application_overview.png)
+![application overview](images/application_overview.png)
 
 The (not-)publicly accessible boundary is illustrated with the horizontal dotted line, the dependency between applications is bounded by the vertical dotted line. Data flows are illustrated by the arrow, pointing in the direction which the data flows.
 
@@ -104,40 +104,40 @@ if ($loginTokenStorage->hasLoginToken()) {
   // user already logged in
   return;
 }
-  
+
 // first visit no SAML AuthnRequest has been made yet, so we do that
 if (!$samlProvider->transactionIsStarted()) {
     // save the current URL to be able to send the user back
     $stateHandler->saveCurrentUrl($symfonyRequest);
-  
+
     // return an AuhnRequest.
     return $samlProvider->initiateSamlAuthnRequest();
 }
-  
+
 // attempt to process the response, any errors should be caught
 $assertionData = $samlProvider->processResponse($symfonyRequest);
-  
+
 // check with the middleware if there is an identity
 $identity = $middlewareClient->findByNameIdAndInstitution($assertionData->nameId, $assertionData->schacHomeOrganisation);
-  
+
 // if there is no identity
 if (!$identity) {
     // create a new one
     $identity = new Identity($assertionData);
-  
+
     // save it
     $middlewareClient->issueCommand(new CreateIdentityCommand($identity));
 } elseif ($identity->name !== $assertionData->commonName || $identity->email !== $assertionData->email) {
    // check if the commonname and email are still the same (they may change, i.e. when getting married)
-    
+
     $command = new ChangeNameOrEmailCommand($assertionData->commonName, $assertionData->email);
-  
+
     $middlewareClient->issueCommand($command);
 }
-  
+
 // user identified, log in the user...
 $loginTokenStorage->storeToken(new SamlToken($identity));
-  
+
 // ... and redirect the user back to the URL (s)he visited originally.
 return new RedirectResponse($stateHandler->getOriginalUrl());
 ```
@@ -163,49 +163,49 @@ if ($loginTokenStorage->hasLoginToken()) {
   // user already logged in
   return;
 }
-  
+
 // first visit no SAML AuthnRequest has been made yet, so we do that
 if (!$samlProvider->transactionIsStarted()) {
     // save the current URL to be able to send the user back
     $stateHandler->saveCurrentUrl($symfonyRequest);
-  
+
     // return an AuhnRequest.
     return $samlProvider->initiateSamlAuthnRequest();
 }
-  
+
 // attempt to process the response, any errors should be caught
 $assertionData = $samlProvider->processResponse($symfonyRequest);
-  
+
 // check with the middleware if there is an identity
 $identity = $middlewareClient->findByNameIdAndInstitution($assertionData->nameId, $assertionData->schacHomeOrganisation);
-  
+
 // if there is no identity, deny access
 if (!$identity) {
     // deny access
     throw AuthenticationException();
 }
-  
+
 // if the granted loa is not high enough, deny access
 // this can only occur due to configuration error
 if (!$loaResolutionService->isLoaHigherThenOrEqualTo($asssertionData->loa, $requiredLoa)) {
     throw AuthenticationException();
 }
-  
+
 // fetch the RegistrationAuthorityCredentials
 $credentials = $middlewareClient->getRegistrationAuthorityCredentialsFor($identity);
-  
+
 // no credentials -> deny access
 if (!$credentials) {
     // deny access
     throw AuthenticationException
 }
-  
+
 // retrieve the roles (RA, RAA, SRAA) from the credentials
 $roles = $credentials->getRolesAsArray();
-  
+
 // (S)RA(A) identified, log in the user with the correct roles...
 $loginTokenStorage->storeToken(new SamlToken($identity, $roles));
-  
+
 // ... and redirect the user back to the URL (s)he visited originally.
 return new RedirectResponse($stateHandler->getOriginalUrl());
 ```
@@ -284,16 +284,16 @@ At first, OpenConext-Stepup was to be backed by a classic Doctrine ORM setup wit
 
 Currently, all projections are managed using Doctrine ORM. Doctrine ORM is a familiar tool to many PHP developers and facilitates creation and maintenance of projections. Should the read side become a performance bottleneck, this is the first candidate for a refactoring to Doctrine DBAL.
 
-_Added 2017-05-04, DvR_  
-For event replay, both full and partial, the ORM is a bottleneck. For functional reasons, projections must be immediately consistent. This means that for an event that causes changes in projections, those projections must be updated in the same transaction as the event. The UnitOfWork that Doctrine uses, tries to optimize by batching inserts, updates and deletes, first executing all inserts, then updates and then deletes. This can however cause conflicts, as a simple example: 
+_Added 2017-05-04, DvR_
+For event replay, both full and partial, the ORM is a bottleneck. For functional reasons, projections must be immediately consistent. This means that for an event that causes changes in projections, those projections must be updated in the same transaction as the event. The UnitOfWork that Doctrine uses, tries to optimize by batching inserts, updates and deletes, first executing all inserts, then updates and then deletes. This can however cause conflicts, as a simple example:
 
-1. event 1 causes projection A to insert `<something>` 
+1. event 1 causes projection A to insert `<something>`
 1. event 2 causes projection A to delete that same `<something>`
 1. event 3 causes projection A to insert that same `<something>`
 
 The UoW then optimizes that to insert, insert, delete, which can cause a duplicate key conflict. Because of this, each event during a full replay must run in it's own transaction. This significantly slows down replays, which will become a problem in the future. The problem can be resolved by the removal of the ORM integrations for projections, see [Pivotal#138363619](https://www.pivotaltracker.com/story/show/138363619).
 
-Furthermore, the event replay tooling for full replays was aimed at and tooled for development, not full replays of production data. This has been corrected by adding a replay mechanism that allows selection of which events to replay, through which projectors. Those projectors should be 1-off projectors: projectors intended for a migration, not for continuous use. This allows for replays that can migrate projections, introduce new projections, etc.  
+Furthermore, the event replay tooling for full replays was aimed at and tooled for development, not full replays of production data. This has been corrected by adding a replay mechanism that allows selection of which events to replay, through which projectors. Those projectors should be 1-off projectors: projectors intended for a migration, not for continuous use. This allows for replays that can migrate projections, introduce new projections, etc.
 _end of addition_
 
 ### Command pipeline
@@ -336,10 +336,10 @@ $message = new \Surfnet\MessageBirdApiClient\Messaging\Message(
     '31612345679', // number the sms should be sent to
     'ABCD1234'     // content of the message to be sent
 );
-  
+
 // using the symfony Dependency Injection Container
 $messagingService = $container->get('surfnet_message_bird_api_client.messaging');
-  
+
 $result = $messagingService->send($message);
 ```
 
@@ -348,16 +348,16 @@ The result object can be queried as to what the response of Messagebird was:
 // whether or not the message was successfully sent, delivered,
 // scheduled to be delivered or buffered for delivery by Messagebird
 $result->isSuccess();
-  
+
 // whether or not the message itself was valid as determined by Messagebird
 $result->isMessageInvalid();
-  
+
 // whether or not the configured Messagebird accesskey was valid
 $result->isAccessKeyInvalid();
-  
+
 // retrieves the original error(s):
 $result->getRawErrors()
-  
+
 // retrieve the errors formatted
 // e.g. '(#9) no (correct) recipients found; (#10) originator is invalid'
 $result->getErrorsAsString();
@@ -370,17 +370,17 @@ Yubikey
 For the verification of Yubikey OTPs the [Yubikey API client bundle](https://github.com/SURFnet/yubikey-api-client-bundle). The usage of the exposed service is as follows:
 ```php
 $otp = new Surfnet\YubikeyApiClient\Otp('cccccccbtbhncdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd');
-  
+
 // using the symfony Dependency Injection Container
 $verificationService = $container->get('surfnet_yubikey_api_client.verification_service');
-  
+
 $result = $verificationService->verify($otp);
 ```
 The result can be queried as to whether or not the verification was successful:
 ```php
 // whether or not the otp was verified successfully
 $result->isSuccessful();
-  
+
 // get the error that Yubikey returned, matching one of the
 // \Surfnet\YubikeyApiClient\Service\OtpVerificationResult constants
 $result->getErrror();
