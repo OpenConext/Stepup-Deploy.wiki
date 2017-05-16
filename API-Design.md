@@ -13,7 +13,7 @@ Content-Type: application/json
 
 Responses will always be sent with the `Content-Type: application/json` header and will always contain a json formatted body if the response contains a body.
 
-Status codes are documented below.
+For the specific status codes used for API's, please refer to the documentation of the [Stepup-Gateway](https://github.com/OpenConext/Stepup-Gateway/blob/develop/docs/GatewayAPI.md) and [Stepup-Middleware](https://github.com/OpenConext/Stepup-Middleware/blob/develop/docs/MiddlewareAPI.md)
 
 ## Datetime Formatting
 
