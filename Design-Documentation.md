@@ -7,5 +7,5 @@ Index
 - [API Design](API-Design)
 - [Internationalisation](Internationalisation)
 - [Logging Strategy](Logging-Strategy)
-- [Release Management](DesignDocumentation/Release-Management)
+- [Release Management](Release-Management)
 - [Technical Design](Technical-Design)
