@@ -10,3 +10,4 @@ Index
 - [Release Management](Release-Management)
 - [Technical Design](Technical-Design)
 - [Generic SAML Stepup Provider (GSSP)](Generic-SAML-Stepup-Provider)
+- [Right to be Forgotten](Right-to-be-forgotten)
