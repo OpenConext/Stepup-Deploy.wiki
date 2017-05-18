@@ -88,14 +88,15 @@ Sensitive data that is present is set on the event, in this case returning it to
 **Before Forgetting**
 
 | Event Stream | ID | playhead | event | data | Sensitive data stream | ID | playhead | data |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | | 10 | 0 | IdentityCreated | preferredLocale: en_GB | | 10 | 0 | commonName: Jan Modaal |
 | | 10 | 1 | PreferredLocaleExpressed | preferredLocale: fi_FI | | | | |
 | | 10 | 2 | SecondFactorVettedEvent | secondFactorType: sms | | 10 | 2 | secondFactorType: sms, secondFactorIdentifier: +31 (0) 612345678 |
 
 **After forgetting**
+
 | Event Stream | ID | playhead | event | data | Sensitive data stream | ID | playhead | data |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | | 10 | 0 | IdentityCreated | preferredLocale: en_GB | | 10 | 0 | commonName: - |
 | | 10 | 1 | PreferredLocaleExpressed | preferredLocale: fi_FI | | | | |
 | | 10 | 2 | SecondFactorVettedEvent | secondFactorType: sms | | 10 | 2 | secondFactorType: 'sms', secondFactorIdentifier: +00 (0) 000000000 |
