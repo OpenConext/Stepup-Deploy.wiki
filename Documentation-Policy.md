@@ -18,4 +18,4 @@ Keep documentation close to the source code, in the repositories. This allows th
 Use the Stepup-Deploy wiki for general documentation
 ----------------------------------------------------
 
-The [Stepup-Deploy wiki](https://github.com/OpenConext/Stepup-Deploy/wiki) is the place to put documentation that does not fit well with a single component. This wiki also the place the provides an overview of the entire OpenConext Stepup ecosystem.
+The [Stepup-Deploy wiki](https://github.com/OpenConext/Stepup-Deploy/wiki) is the place to put documentation that does not fit well with a single component. This wiki is also the place that provides an overview of the entire OpenConext Stepup ecosystem.
