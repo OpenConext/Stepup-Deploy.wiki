@@ -13,7 +13,10 @@ Most of the available console actions are performed on Middleware. In the code b
 ```
 
 ### Bootstrap
-`middleware:bootstrap:identity-with-yubikey`
+* Summary: Bootstraps the SRAA user
+* Command: `middleware:bootstrap:identity-with-yubikey`
+
+More information can be found in the [dev docs](https://github.com/OpenConext/Stepup-Deploy/blob/dev/docs/development.md#configuring-the-middleware).
 
 ### Cron
 * Summary: `Send email message to token registrants with unvetted tokens.`
