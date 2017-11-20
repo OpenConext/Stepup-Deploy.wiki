@@ -34,3 +34,14 @@ Migration related console commands are documented [here](https://symfony.com/doc
 
 ### Event sourcing
 Todo
+
+## SelfSevice, RA, Gateway
+For asset management, the assetic commands can be utilized.
+
+```
+ assetic
+  assetic:dump
+  assetic:watch
+```
+
+For more information read the [Assetic docs](http://symfony.com/doc/current/frontend/assetic/asset_management.html#dumping-asset-files)
