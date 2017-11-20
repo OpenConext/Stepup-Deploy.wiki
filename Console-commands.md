@@ -16,9 +16,9 @@ Most of the available console actions are performed on Middleware. In the code b
 `middleware:bootstrap:identity-with-yubikey`
 
 ### Cron
-Summary: `Send email message to token registrants with unvetted tokens.`
-Command: `middleware:cron:email-reminder`
-Arguments: `[--dry-run] [--date [DATE]]`
+* Summary: `Send email message to token registrants with unvetted tokens.`
+* Command: `middleware:cron:email-reminder`
+* Arguments: `[--dry-run] [--date [DATE]]`
 
 Warning: The command does not update a 'sent' state. So running the command multiple times will result in multiple email messages being sent.
 
