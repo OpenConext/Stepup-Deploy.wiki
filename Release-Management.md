@@ -12,35 +12,39 @@ In short, given a version number MAJOR.MINOR.PATCH, increment the:
 
 ## Branching model
 
-All Stepup applications and follow Vincent Driessen's branching model. The original blog post can be read [here](http://nvie.com/posts/a-successful-git-branching-model/).
+All Stepup applications and follow a branching model.
 
 In short:
 
 - all work is performed in branches, like `feature/add-button`, `bugfix/syntax-fix`, `maintenance/update-dependencies`;
 - which is merged to the development branch, `develop`;
-- releases are prepared on release branches by merging `develop` into a release branch, like `release-1.x`;
-- and releases are tagged on `master`, by merging in the latest release branch and tagging.
+- releases are prepared on release branches by merging `develop` into a release branch, like `release-1.5`;
+- and releases are tagged on `master` or on a release branch (when multiple versions are maintained), by merging in the latest release branch and tagging.
 
 Note that all merging is performed without fast-forwards by specifying `--no-ff`.
 
 
-## Automated release management
+## Release management
 
 Before a version may be released:
 
 - the test suite must pass;
 - and the changelog must be updated.
+- the changelog is written using Markdown and should be formatted like so:
+    ```markdown
+    # Upcoming release
+    Release description, consider categorizing the changes when many changes are applied.     
 
-To automate this, all Stepup applications and libraries use the release management tool developed by liip, [RMT](https://github.com/liip/RMT). To start the release process, make sure you have checked out master and execute `./RMT release`. RMT will typically:
+    # 1.2.1
+    Release description
 
- 1. check whether your working copy is clean;
- 2. summarise changes you are going to publish;
- 3. check the stability of Composer dependencies you have installed;
- 4. run the test suite;
- 5. ask what release to perform (major, minor, or patch);
- 6. update the changelog;
- 7. and commit, tag and publish your changes and tag to GitHub.
+    # 1.2.0
+    Release description
+    ```
+- the new release should be tagged either on `master` or on the release branch when releasing for a specific (non latest) release.
+- the tag can be released in Github
 
+Please update the changelog in the branch where the feature/bugfix is developed. When writing the changelog and the next version number is not clear yet, please write the changelog entry and use `Upcoming release` as the version number.
 
 ## Building releases
 
