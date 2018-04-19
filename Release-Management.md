@@ -41,6 +41,8 @@ Before a version may be released:
     # 1.2.0
     Release description
     ```
+    The changelog for the main applications is tracked in the Stepup-Deploy changelog. Changes in bundles are tracked in their own changelog.md file. Please keep the Stepup-Deploy changelog up to date during development add all noteworthy change notes or upgrade instructions to this file in an 'upcomming release' entry. 
+
 - the new release should be tagged either on `master` or on the release branch when releasing for a specific (non latest) release.
 - the tag can be released in Github
 
