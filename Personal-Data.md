@@ -11,3 +11,6 @@ The majority of the data is Stepup is managed by Stepup-Middleware. Other compon
 - U2F support in the gateway - The information required to manage U2F tokens is stored in a table in the gateway database
 
 A description of the personal data managed by each component is stored in the repository of the component, and referenced below:
+- TODO: Reference to https://github.com/OpenConext/Stepup-Middleware/tree/develop/docs/personal-data.md
+- TODO: Reference to https://github.com/OpenConext/Stepup-Gateway/tree/develop/docs/personal-data.md
+- TODO: Reference to https://github.com/OpenConext/Stepup-tiqr/tree/develop/docs/personal-data.md
