@@ -1,4 +1,4 @@
 Requests from comments (RFCs)
 -----------------------------
 
-- (More fine-grained authorization)[rfc-fine-grained-authorization.md]
+- [More fine-grained authorization](rfc-fine-grained-authorization.md)
