@@ -1,6 +1,6 @@
-# RFC -- (More) fine-grained authorization in OpenConext Stepup
+# RFC -- (More) fine-grained authorization of RAs in OpenConext Stepup
 
-Version 0.3
+Version 0.4
 
 # Introduction
 
@@ -236,19 +236,19 @@ The existing institution configuration is extended.
 
 In the institution configuration of the middleware, for each institution, add configuration options with:
 
-1. _IsRA_ -- A list of SHOs of the institutions from which the RAs are also RAs in the institution.
-2. _IsRAA_ -- A list of SHOs of the institutions from which the RAAs are also RAAs in the institution.
-3. _BecomeRAA_ -- A list of SHOs of the institutions from which the users may become RA(A)s in the institution.
+1. _UseRA_ -- A list of SHOs of the institutions from which the RAs are also RAs in the institution.
+2. _UseRAA_ -- A list of SHOs of the institutions from which the RAAs are also RAAs in the institution.
+3. _SelectRAA_ -- A list of SHOs of the institutions from which the users may become RA(A)s in the institution.
 
 The difference between the first two lists and the third list is that in the first two lists each _RA(A)_ from the listed institutions **is** also an RA(A) in in the target institution. In the second case all _users_ from the listed institutions may **become** RA(A)s in the target institution.
 
 During discussions we noticed that the **Is** vs **Become** naming can be confusing. Better naming is welcome. I tried to choose names that are short.
 
-The _IsRA_ and _IsRAA_ lists of an institution could become long. If a group of ten institutions wants to share RAs (scenario B), each of them has to list itself and the nine others. The total number of SHOs grows exponentially O(2^n) with the number of institutions in the group. For smaller groups, this is not a problem. For larger groups this will lead to a verbose and sizable configuration. This could be solved by introducing the concept of a group. A simplified version is to treat the institution as group. I.e. add not only the RAs of an institution on the _IsRA_, but also those that are an RA because that institution has an _IsRA_, ad infinitum.
+The _UseRA_ and _UseRAA_ lists of an institution could become long. If a group of ten institutions wants to share RAs (scenario B), each of them has to list itself and the nine others. The total number of SHOs grows exponentially O(2^n) with the number of institutions in the group. For smaller groups, this is not a problem. For larger groups this will lead to a verbose and sizable configuration. This could be solved by introducing the concept of a group. A simplified version is to treat the institution as group. I.e. add not only the RAs of an institution on the _UseRA_, but also those that are an RA because that institution has an _UseRA_, ad infinitum.
 
-We expect the list of _BecomeRAA_ SHOs to short (typically 1-3, and < 10), it will be limited to institutions that are closely related (scenario C). Because RAAs have to be managed per institution, the associated management overhead grows as the number of institutions grows.
+We expect the list of _SelectRAA_ SHOs to short (typically 1-3, and < 10), it will be limited to institutions that are closely related (scenario C). Because RAAs have to be managed per institution, the associated management overhead grows as the number of institutions grows.
 
-With these three options, quite complex configurations can be created, especially because the _IsRA_ and _IsRAA_ options inherit the RA(A)s from the listed institutions, which themselves could also have inherited RA(A) using _IsRA_ or _IsRAA_, or could have added RA(A) from other institution using _BecomeRAA_.
+With these three options, quite complex configurations can be created, especially because the _UseRA_ and _UseRAA_ options inherit the RA(A)s from the listed institutions, which themselves could also have inherited RA(A) using _UseRA_ or _UseRAA_, or could have added RA(A) from other institution using _SelectRAA_.
 
 The default for each of the three options lists only the institution itself.
 
@@ -275,11 +275,11 @@ Example configurations for the different scenarios.
 
 The table below gives a quick overview of which non default options are used by what use-cases. When not the default, "External" means that one or more other institutions are configured and "Empty" means that no institutions are listed.
 
-The default for each option the SHO of the institution itself. We need to decide what it means to have an empty list for IsRA and IsRAA. My suggestion is that an empy list means that there are no RA(A) for that institution, even when users have the RA(A) role for the institution.
+The default for each option the SHO of the institution itself. We need to decide what it means to have an empty list for UseRA and UseRAA. My suggestion is that an empy list means that there are no RA(A) for that institution, even when users have the RA(A) role for the institution.
 
 Because a use-case consists of the configuration of multiple institutions, both "Empty" and "External" can occur.
 
-| **Use-case** | **IsRA**       | **IsRAA**      | **BecomeRAA**  |
+| **Use-case** | **UseRA**       | **UseRAA**      | **SelectRAA**  |
 |:-------------|:---------------|:---------------|:---------------|
 | A            | External       | External       | Empty          |
 | B            | External       |                |                |
@@ -300,12 +300,12 @@ Institutions: **I** and **J**
 Vetting service: **V**
 
 ```
-I: {IsRA: [V], IsRAA: [],  BecomeRAA: [] }
-J: {IsRA: [V], IsRAA: [],  BecomeRAA: [] }
-V: {IsRA: [V], IsRAA: [V], BecomeRAA: [V]}
+I: {UseRA: [V], UseRAA: [],  SelectRAA: [] }
+J: {UseRA: [V], UseRAA: [],  SelectRAA: [] }
+V: {UseRA: [V], UseRAA: [V], SelectRAA: [V]}
 ```
 
-Note that institutions **I** and **J** do not have RAAs. When desirable (e.g. for configuring vetting locations), a corresponding "IsRAA: [V]" option can be added. Otherwise only an SRAA could perform RAA tasks for these institutions.
+Note that institutions **I** and **J** do not have RAAs. When desirable (e.g. for configuring vetting locations), a corresponding "UseRAA: [V]" option can be added. Otherwise only an SRAA could perform RAA tasks for these institutions.
 
 ##### Solution 2
 
@@ -316,16 +316,16 @@ Vetting pool: **P**
 In solution 1 the RAs that **V** employs for vetting **I** and **J** , are also RAs for **V**. If V does not want that, but wants a separate vetting pool **P** of RAs for **I** and **J**.
 
 ```
-I: {IsRA: [P], IsRAA: [],  BecomeRAA: [] }
-J: {IsRA: [P], IsRAA: [],  BecomeRAA: [] }
+I: {UseRA: [P], UseRAA: [],  SelectRAA: [] }
+J: {UseRA: [P], UseRAA: [],  SelectRAA: [] }
 
-P: {IsRA: [],  IsRAA: [V], BecomeRAA: [V]}
-V: {IsRA: [V], IsRAA: [V], BecomeRAA: [V]}
+P: {UseRA: [],  UseRAA: [V], SelectRAA: [V]}
+V: {UseRA: [V], UseRAA: [V], SelectRAA: [V]}
 ```
 
 Now **V** can have it's own RAs. The RA's for vetting **I** and **J** are assigned the RA role in **P** by the RAAs from **V**. RAs from **P** cannot vet or revoke users in either **P** or **V**.
 
-Note that recursive evaluation of IsRA or IsRAA is not required here, because users from **V** are added as RA to **P** directly and managed from there.
+Note that recursive evaluation of UseRA or UseRAA is not required here, because users from **V** are added as RA to **P** directly and managed from there.
 
 #### B. Institutions sharing vetting locations
 
@@ -334,13 +334,13 @@ Note that recursive evaluation of IsRA or IsRAA is not required here, because us
 Institutions: **I** , **J** and **K**
 
 ```
-I: {IsRA: [I,J,K] }
-J: {IsRA: [I,J,K] }
+I: {UseRA: [I,J,K] }
+J: {UseRA: [I,J,K] }
 
-K: {IsRA: [I,J,K] }
+K: {UseRA: [I,J,K] }
 ```
 
-Note that we do not need to add "IsRAA: [...]" or "BecomeRAA: [...]" because the defaults fine. (for I: "IsRAA: [I], BecomeRAA: [I]", and for J: "IsRAA: [J], BecomeRAA: [J]", etc)
+Note that we do not need to add "UseRAA: [...]" or "SelectRAA: [...]" because the defaults fine. (for I: "UseRAA: [I], SelectRAA: [I]", and for J: "UseRAA: [J], SelectRAA: [J]", etc)
 
 ##### Solution 2
 
@@ -348,33 +348,33 @@ For a large number of institutions, we can introduce a virtual institution **G**
 
 An institution acting as a group: **G**
 
-G: {IsRA: [I,J,K], IsRAA: [], BecomeRAA: []}
+G: {UseRA: [I,J,K], UseRAA: [], SelectRAA: []}
 
 Institutions: **I** , **J** and **K**
 
 ```
-I: {IsRA: [G]}
-J: {IsRA: [G]}
+I: {UseRA: [G]}
+J: {UseRA: [G]}
 
-K: {IsRA: [G]}
+K: {UseRA: [G]}
 ```
 
-Note that this solution requires that the evaluation of the IsRA configuration is recursive.
+Note that this solution requires that the evaluation of the UseRA configuration is recursive.
 
 The RAs for **I** are:
 
 - Any RAs from **I** that were assigned the RA role by an RAA of (and here also from) institution **I**.
 - All the RAs of G, which are none
 - All the RAs of **I** , **J** and **K.**
-- And if **I** , **J** and **K** have an IsRA, the RAs of any institutions listed there. Note that to prevent infinite recursion the evaluation of IsRA for **I** , must be stopped, because we already evaluated IsRA for that institution.
+- And if **I** , **J** and **K** have an UseRA, the RAs of any institutions listed there. Note that to prevent infinite recursion the evaluation of UseRA for **I** , must be stopped, because we already evaluated UseRA for that institution.
 
 #### C. Closely cooperating institutions
 
 Institution **A** and **B** that want to partly share RA(A)s.
 
 ```
-A: {BecomeRAA: [A, B]}
-B: {BecomeRAA: [A, B]}
+A: {SelectRAA: [A, B]}
+B: {SelectRAA: [A, B]}
 ```
 
 Each institution can make the other's users RA(A). There is no sharing of RA(A)s.
@@ -389,18 +389,18 @@ Guest IdP: **G**
 Any RA or RAA for V may also manage the Guest IdP.
 
 ```
-G: {IsRA: [V], IsRAA: [V], BecomeRAA: []}
+G: {UseRA: [V], UseRAA: [V], SelectRAA: []}
 V: {}
 ```
 
-For the vetting service **V** the defaults for IsRA, IsRAA and BecomeRAA could be fine. It could also have another more complex configuration, in which case any RA(A)s for **V** will also be RA(A)s for **G**.
+For the vetting service **V** the defaults for UseRA, UseRAA and SelectRAA could be fine. It could also have another more complex configuration, in which case any RA(A)s for **V** will also be RA(A)s for **G**.
 
 ##### Option 2
 
 Explicitly manage which users from **V** may work for **V**
 
 ```
-G: {IsRA: [], IsRAA: [], BecomeRAA: [V]}
+G: {UseRA: [], UseRAA: [], SelectRAA: [V]}
 V: {}
 ```
 
@@ -409,10 +409,10 @@ V: {}
 An institution **I** , with additional SHOs **Ia** , **Ib** and **Ic**.
 
 ```
-I:  {BecomeRAA: [I,Ia,Ib,Ic]}
-Ia: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
-Ib: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
-Ic: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
+I:  {SelectRAA: [I,Ia,Ib,Ic]}
+Ia: {UseRA: [I], UseRAA: [I], SelectRAA: []}
+Ib: {UseRA: [I], UseRAA: [I], SelectRAA: []}
+Ic: {UseRA: [I], UseRAA: [I], SelectRAA: []}
 ```
 
 #### F. An institution that manages Stepup for a (a group of) sister and/or daughter institutions
@@ -420,10 +420,10 @@ Ic: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
 An institution **I** , which manages Stepup for institutions **Ia** , **Ib** and **Ic**.
 
 ```
-I:  {BecomeRAA: [I,Ia,Ib,Ic]}
-Ia: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
-Ib: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
-Ic: {IsRA: [I], IsRAA: [I], BecomeRAA: []}
+I:  {SelectRAA: [I,Ia,Ib,Ic]}
+Ia: {UseRA: [I], UseRAA: [I], SelectRAA: []}
+Ib: {UseRA: [I], UseRAA: [I], SelectRAA: []}
+Ic: {UseRA: [I], UseRAA: [I], SelectRAA: []}
 ```
 
 Note that this is exactly the same configuration as for use-case E
@@ -432,3 +432,9 @@ Note that this is exactly the same configuration as for use-case E
 
 - Read only access to the RA interface. E.g. to allow a role that does reporting or monitoring of policy and compliance.
 - Automated vetting service. In a different project we are looking at how RA functionality can be automated.
+
+# Version history
+
+Version 0.4:
+- Update title to include "for RAs"
+- Rename RA configuration options: BecomeRAA => SelectRAA, IsRA => UseRA and IsRAA => UseRAA.
