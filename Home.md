@@ -69,4 +69,6 @@ The [SURFconext Strong Authenticaton product page](https://www.surf.nl/en/servic
 
 There is an [animation](https://www.surf.nl/en/knowledge-base/2015/animation-surfconext-strong-authentication.html) introducing SURFconext Strong authentication.
 
-The study (2012) a the root of development of the Stepup software: https://www.surf.nl/en/knowledge-base/2012/report-step-up-authentication-as-a-service.html
+The study (2012) a the root of the development of the Stepup software: https://www.surf.nl/en/knowledge-base/2012/report-step-up-authentication-as-a-service.html
+
+TNC 2017 presentation "Step-up authentication and the art of creative SAML proxying" about the SAML concepts used in Stepup: https://tnc17.geant.org/core/presentation/44
