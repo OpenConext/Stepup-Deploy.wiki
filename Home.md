@@ -72,3 +72,5 @@ There is an [animation](https://www.surf.nl/en/knowledge-base/2015/animation-sur
 The study (2012) a the root of the development of the Stepup software: https://www.surf.nl/en/knowledge-base/2012/report-step-up-authentication-as-a-service.html
 
 TNC 2017 presentation "Step-up authentication and the art of creative SAML proxying" about the SAML concepts used in Stepup: https://tnc17.geant.org/core/presentation/44
+
+Study on "Remote vetting" of users: https://www.surf.nl/binaries/content/assets/surf/nl/kennisbank/2018/201804_report_remote_vetting_for_surfconext_strong_authentication.pdf
