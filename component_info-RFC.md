@@ -91,6 +91,6 @@ You MUST add a `archive` to your `composer.json` to exclude and include director
 Components are installed (deployed) in production by:
 
 1. untarring the archive
-2. console cache:clear --env=prod --no-dev --no-warmup
+2. Clear cache: `console cache:clear --env=prod --no-dev --no-warmup`
 3. writing all configuration files, .env files from templates and putting certificates and keys in place
-4. console cache:clear --env=prod --no-dev
+4. Warmup cache: `console cache:clear --env=prod --no-dev`
