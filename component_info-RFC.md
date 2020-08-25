@@ -12,9 +12,11 @@ to use the same Stepup-Deploy and Stepup-Build
 * Standardise the component layout, build method and installation method so there is a little variation as is practal. I.e. reduce complexity
 
 ## Solution
-Standardise the layout, configuration, installation and build methods and requirements and explicitly specify in the component what these requirements are. This allows Stepup-Build and Stepup-Deploy to be able to handle components with different file layout, build and installation requirements.
+Standardise the layout, configuration, installation and build methods and requirements and explicitly specify in the component  these requirements are. In Stepup-Deploy specify for each component whether it uses PHP7.2 or PHP 5.6, and whether it uses the Symfony 3 ot Symfony 4 layout. This is relevant for the vhost configuration perfomed by the `app` role. Each vhost publishes how it is configured by publisching it configuration on a known URL. This allows Stepup-Build and Stepup-Deploy to be able to handle components with different file layout, build and installation requirements and to verify that the vhost configuration matches the component requirements during a deploy.
 
-The build and deploy configuration of a component is stored in a file called `component_info` in the root of each component. Stepup-Build and Stepup-Deploy read this file so it knows what to do. When the file is not present component dependent defaults are used that match the component requirements of release-17. 
+The build and deploy configuration of a component is stored in a file called `component_info` in the root of each component. Stepup-Build and Stepup-Deploy read this file so it knows what to do. When the file is not present component dependent defaults are used that match the component requirements of release-17.
+
+The vhost configuration is published at http://<component_vhost_name>/vhost_component_info
 
 ### component_info specification
 
@@ -42,10 +44,10 @@ Description:
 * ASSETIC: Whether to run composer bootstrap and assetic commands during deploy
 
 #### PHP_VERSION
-The PHP interpreter version to be used to build/install/run the component
+The PHP interpreter version to be used to build/install/run the component. "56" or "72".
 
 #### SYMFONY_VERSION
-The Symfony version determines the file layout, configuration method and webserver interface of the component
+The Symfony version determines the file layout, configuration method and webserver interface of the component. "3" or "4".
 
 ##### Symfony 3
 
@@ -94,3 +96,16 @@ Components are installed (deployed) in production by:
 2. Clear cache: `console cache:clear --env=prod --no-dev --no-warmup`
 3. writing all configuration files, .env files from templates and putting certificates and keys in place
 4. Warmup cache: `console cache:clear --env=prod --no-dev`
+
+### http://<vhost_name>/vhost_component_info specification
+
+The results of this URL are configured statically in the vhost configuration and is updated when the `app` role from the `site.yml` playbook is run. This URL returns the vhost configuration in JSON format. E.g. {"SYMFONY_VERSION": 3, "PHP_VERSION": 72, "VHOST_NAME": "<vhost_name>"}\n'
+
+#### PHP_VERSION
+The PHP interpreter version to be used to build/install/run the component: "56" or "72"
+
+#### SYMFONY_VERSION
+The Symfony version determines the file layout, configuration method and webserver interface of the component. "3" or "4".
+
+#### VHOST_NAME
+Contains the DNS name of the responding vhost
