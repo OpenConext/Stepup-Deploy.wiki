@@ -27,14 +27,14 @@ The vhost configuration is published at http://<component_vhost_name>/vhost_comp
 * Lines with "parameter=value" in bash format, so no whites pace around the "="
 
 Supported parameters and values are allowed:
-`PHP_VERSION=56` (default)
-`PHP_VERSION=72`
-`SYMFONY_VERSION=3` (default for all components except Stepup-WebAuthn and stepup-gssp-exmple)
-`SYMFONY_VERSION=4`
-`ASSETIC=yes` (default for GW, SS and RA)
-`ASSETIC=no` (default for others)
-`ENCORE=yes` (default for stepup-tiqr, stepup-WebAuthn, stepup-demo-gssp)
-`ENCORE=no` (default for others)
+* `PHP_VERSION=56` (default)
+* `PHP_VERSION=72`
+* `SYMFONY_VERSION=3` (default for all components except Stepup-WebAuthn and stepup-gssp-exmple)
+* `SYMFONY_VERSION=4`
+* `ASSETIC=yes` (default for GW, SS and RA)
+* `ASSETIC=no` (default for others)
+* `ENCORE=yes` (default for stepup-tiqr, stepup-WebAuthn, stepup-demo-gssp)
+* `ENCORE=no` (default for others)
 
 Description:
 
