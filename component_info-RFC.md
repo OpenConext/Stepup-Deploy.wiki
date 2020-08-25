@@ -12,9 +12,9 @@ to use the same Stepup-Deploy and Stepup-Build
 * Standardise the component layout, build method and installation method so there is a little variation as is practal. I.e. reduce complexity
 
 ## Solution
-Standardise the layout, configuration, installation and build methods and requirements and explicitly specify in the component  these requirements are. In Stepup-Deploy specify for each component whether it uses PHP7.2 or PHP 5.6, and whether it uses the Symfony 3 ot Symfony 4 layout. This is relevant for the vhost configuration perfomed by the `app` role. Each vhost publishes how it is configured by publisching it configuration on a known URL. This allows Stepup-Build and Stepup-Deploy to be able to handle components with different file layout, build and installation requirements and to verify that the vhost configuration matches the component requirements during a deploy.
+Standardise the layout, configuration, installation and build methods and requirements and explicitly specify in the component what these requirements are. In Stepup-Deploy specify for each component whether it uses PHP7.2 or PHP 5.6, and whether it uses the Symfony 3 or Symfony 4 layout. This is relevant for the vhost configuration performed by the `app` role. Each vhost publishes how it is configured by publisching its configuration on a known URL. This allows Stepup-Build and Stepup-Deploy to be able to handle components with different file layout, build and installation requirements and to verify that the vhost configuration matches the component requirements during a deploy.
 
-The build and deploy configuration of a component is stored in a file called `component_info` in the root of each component. Stepup-Build and Stepup-Deploy read this file so it knows what to do. When the file is not present component dependent defaults are used that match the component requirements of release-17.
+The build and deploy configuration of a component is stored in a file called `component_info` in the root of each component. Stepup-Build and Stepup-Deploy read this file so they know what to do. When the file is not present component dependent defaults are used that match the component requirements of release-17.
 
 The vhost configuration is published at http://<component_vhost_name>/vhost_component_info
 
