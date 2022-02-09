@@ -50,4 +50,6 @@ Please update the changelog in the branch where the feature/bugfix is developed.
 
 ## Building releases
 
-One a new version of an application (Middleware, Gateway, SelfService, RA) is released tarballs of the application are build using the `stepup-build.sh` script. The script and a Vagrant file for creating a build machine are located in [Stepup-Build](https://github.com/OpenConext/Stepup-Build). The build tarballs are uploaded to github using the `github-upload-release.sh` script. The prebuild tarballs are deployed using the `scripts\stepup-deploy.sh` script in [Stepup-Deploy](https://github.com/OpenConext/Stepup-Deploy).
+Most of the Stepup and Openconext projects have a built in 'on tag build a new release' Github Actions Workflow. This workflow will use a Docker container to build a tarbal and shasum. For Stepup projects we utilize Stepup-Build. Other projects have their own build scripts (usually a shell script in the projects bin folder). The Workflow will create a new release in the GitHub project. And this release is extended with the tarbal and shasum that was created in the Workflow.
+
+The one remaining manual task is to update the release notes on the Github release page. This can be done using the auto-generate feature of Github, or by copy pasting the changelog entry. Both options are acceptable.
