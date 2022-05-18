@@ -1,0 +1,53 @@
+
+@startuml SS-2ndfactor
+
+:Create 2nd factor flow;
+partition "Select and verify 2nd factor" {
+    switch (User selects type of 2nd factor)
+    
+    case ()
+    group SMS
+    :Request mobile phone number]
+    :Send challenge]
+    :Verify challenge]
+    end group
+
+    case ()
+    group Yubikey
+    :Request Yubikey OTP]
+    :Verify OTP]
+    end group
+    
+    case ()    
+    group GSSP
+    floating note right: Tiqr\nwebauthn\nAuzureMFA
+    :Send SAML AuthnRequest to GSSP]
+    :GSSP handles verification|
+    :Process SAML Resposne]
+    end group
+    
+    endswitch
+}
+
+
+if (2nd factory verified?) then (no)
+    stop
+else (yes)
+    if (Is email verification enabled?) then (yes)
+    note right: Email verification can be\ndisabled per institution
+        partition "Email verification" {            
+        :Send email verification email]
+        :User opens link in verifiaction email|
+        if (Email verified?) then (yes)
+        else (no)
+            stop
+        endif
+        }
+    else (no)    
+    endif
+    
+endif
+:Send registration code and instructions by email]
+:Show registration code and instructions;
+detach
+@enduml
