@@ -1,0 +1,12 @@
+@startuml SS-login
+:Self Service portal;
+note: User goes to SelfService\nportal root
+:Login through gateway|
+note: IdP provides identity
+if (Identity has a 2nd factor?) then (yes)
+  :Show 2nd factor overview]
+  detach
+else (no)
+  :Start Create second factor flow]
+  detach
+@enduml

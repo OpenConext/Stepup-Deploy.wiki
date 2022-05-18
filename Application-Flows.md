@@ -6,7 +6,7 @@ Login
 
 The basic login sequence that dictates which flow the users enters automatically based on the available data.
 
-![SS-login](ApplicationFlows/SS-login.png)
+![SS-login](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-login.plantuml)
 
 Second Factor Registration
 --------------------------
