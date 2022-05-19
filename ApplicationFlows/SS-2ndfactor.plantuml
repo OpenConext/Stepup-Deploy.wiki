@@ -1,5 +1,6 @@
 @startuml
-:Add token flow;
+Title Token registration and activation flows\n
+:User adds a Token in Stepup-SelfService;
 :Ask user to select token type]
 if (Is token type allowed by institution?) then (no)
     stop
@@ -90,6 +91,7 @@ case ()
         :Send activation code and instructions by email]
         :Show activation code and instructions]
         detach
+        partition Stepup-RA {
         :User visits serice desk;
         :User provides registration code]
         if (valid registration code) then (no)
@@ -111,6 +113,7 @@ case ()
         endif
         :Add **SecondFactorVettedEvent**/
         :Token **Active**|
+        }
 
     end group
 case ()
