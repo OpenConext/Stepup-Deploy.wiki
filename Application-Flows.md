@@ -14,7 +14,7 @@ Second Factor Registration
 All the flows that allow a user to start the Second Factor registration process and activate the Second Factor.
 Most of the user interface of this process in implemented in the Stepup-SelfService. The the user interface for the service-desk vetting is implemented in Stepup-RA.
 
-![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml&v2)
+![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml&v3)
 
 Second Factor Revocation
 ------------------------
@@ -37,5 +37,3 @@ The Proof of Possession is given by performing a challenge-response cycle for th
 The identity is verified when the Registration Authority has verified the valid Identity Document (passport, EU drivers license...) with the physical presence of the registrant and enter the document type and (partial) document number.
 
 ![ra-vetting](ApplicationFlows/ra-vetting.png)
-
-

@@ -13,7 +13,7 @@ if (Is email verification required for the institution?) then (yes)
     switch (token type)
     case ()
         group SMS
-        :User enters phone nember;
+        :User enters phone number;
         :Verify user's phone number
         by sending SMS with an OTP]
         :Add **PhonePossesionProvenEvent**/
@@ -21,6 +21,7 @@ if (Is email verification required for the institution?) then (yes)
         end group
     case ()
         group Yubikey
+        :User enters Yubikey OTP;
         :Verify user's Yubico OTP]
         :Add **YubikeyPossesionProvenEvent**/
         :Token **Unverified**|
@@ -49,7 +50,7 @@ else (no)
     switch (token type)
     case ()
         group SMS
-        :User enters phone nember;
+        :User enters phone number;
         :Verify user's phone number
         by sending SMS with an OTP]
         :Add **PhonePossesionProvenAndVerifiedEvent**/
@@ -57,6 +58,7 @@ else (no)
         end group
     case ()
         group Yubikey
+        :User enters Yubikey OTP;
         :Verify user's Yubico OTP]
         :Add **YubikeyPossesionProvenAndVerifiedEvent**/
         :Token **Verified**|
@@ -67,19 +69,19 @@ else (no)
         :Add **GssfPossesionProvenAndVerifiedEvent**/
         :Token **Verified**|
         end group
-    endswitch    
+    endswitch
 
 endif
 :Ask user to select token activation method]
 switch (activation method)
 case ()
     group Use active token
-    if (User has active token of same or higher LoA?) then (yes)        
+    if (User has active token of same or higher LoA?) then (yes)
     else (no)
         stop
     endif
     :Authenticate user's token]
-    if (Authentication successfull?) then (yes)        
+    if (Authentication successfull?) then (yes)
     else (no)
         stop
     endif
@@ -138,9 +140,9 @@ case ()
     end group
     case ()
     group Recovery-code
-    :Genarate random code and 
+    :Genarate random code and
     show it to the user]
-    :User confirms they have securly 
+    :User confirms they have securly
     stored the recovery-code;
     :Add **CodeRevoceryMethodAddedEvent** (?)/
     :RecoveryMethod **Active**|
@@ -161,7 +163,7 @@ case ()
      endif
      :Add **SecondFactorVettedWithRecoveryCodeEvent** (?)/
      :Token **Active**|
-     end group   
+     end group
 endswitch
 :Send token activated email to user]
 stop
