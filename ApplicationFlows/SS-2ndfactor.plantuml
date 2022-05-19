@@ -1,53 +1,165 @@
+@startuml
+:Add token flow;
+:Ask user to select token type]
+if (Is token type allowed by institution?) then (no)
+    stop
+endif
+if (User has non-removed tokens of this type?) then (yes)
+    stop
+endif
 
-@startuml SS-2ndfactor
+if (Is email verification required for the institution?) then (yes)
+    switch (token type)
+    case ()
+        group SMS
+        :User enters phone nember;
+        :Verify user's phone number
+        by sending SMS with an OTP]
+        :Add **PhonePossesionProvenEvent**/
+        :Token **Unverified**|
+        end group
+    case ()
+        group Yubikey
+        :Verify user's Yubico OTP]
+        :Add **YubikeyPossesionProvenEvent**/
+        :Token **Unverified**|
+        end group
+    case ()
+        group GSSP
+        :Register user's token using GSSP]
+        :Add **GssfPossesionProvenEvent**/
+        :Token **Unverified**|
+        end group
+    endswitch
 
-:Create 2nd factor flow;
-partition "Select and verify 2nd factor" {
-    switch (User selects type of 2nd factor)
-    
+    group Verify email address
+    :Send verification email with link with nonce to user]
+    detach
+
+    :User clicks email verification link;
+    if (correct nonce) then (no)
+        stop
+    endif
+    :Add **EmailVerifiedEvent**/
+    :Token **Verified**|
+    end group
+
+else (no)
+    switch (token type)
+    case ()
+        group SMS
+        :User enters phone nember;
+        :Verify user's phone number
+        by sending SMS with an OTP]
+        :Add **PhonePossesionProvenAndVerifiedEvent**/
+        :Token **Verified**|
+        end group
+    case ()
+        group Yubikey
+        :Verify user's Yubico OTP]
+        :Add **YubikeyPossesionProvenAndVerifiedEvent**/
+        :Token **Verified**|
+        end group
+    case ()
+        group GSSP
+        :Register user's token using GSSP]
+        :Add **GssfPossesionProvenAndVerifiedEvent**/
+        :Token **Verified**|
+        end group
+    endswitch    
+
+endif
+:Ask user to select token activation method]
+switch (activation method)
+case ()
+    group Use active token
+    if (User has active token of same or higher LoA?) then (yes)        
+    else (no)
+        stop
+    endif
+    :Authenticate user's token]
+    if (Authentication successfull?) then (yes)        
+    else (no)
+        stop
+    endif
+    :Add **SecondFactorVettedWithoutTokenProofOfPossessionEvent**/
+    :Token **Active**|
+    end group
+case ()
+    group Visit service-desk to activate token
+        :Send activation code and instructions by email]
+        :Show activation code and instructions]
+        detach
+        :User visits serice desk;
+        :User provides registration code]
+        if (valid registration code) then (no)
+            stop
+        else (yes)
+        endif
+        if (SMS, Yubikey or Tiqr token) then (yes)
+            :Authenticate token]
+            if (Authnetication successfull) then (no)
+                stop
+            else (yes)
+            endif
+        else (no)
+        endif
+        :RA verifies identity;
+        if (verification successfull?) then (no)
+            stop
+        else (yes)
+        endif
+        :Add **SecondFactorVettedEvent**/
+        :Token **Active**|
+
+    end group
+case ()
+    group Self-asserted activation
+    if (Unvetted tokens are enabled for the institution?) then (no)
+        stop
+    else (yes)
+    endif
+    if (User has had an active token?) then (yes)
+        stop
+    else (no)
+    endif
+    :User selects SMS or recovery-code recovery-token;
+    switch (recovery-token type)
     case ()
     group SMS
-    :Request mobile phone number]
-    :Send challenge]
-    :Verify challenge]
+    :User enters phone nember;
+    :Verify user's phone number
+    by sending SMS with an OTP]
+    :Add **PhoneRevoceryMethodAddedEvent** (?)/
+    :RecoveryMethod **Active**|
     end group
-
     case ()
-    group Yubikey
-    :Request Yubikey OTP]
-    :Verify OTP]
+    group Recovery-code
+    :Genarate random code and 
+    show it to the user]
+    :User confirms they have securly 
+    stored the recovery-code;
+    :Add **CodeRevoceryMethodAddedEvent** (?)/
+    :RecoveryMethod **Active**|
     end group
-    
-    case ()    
-    group GSSP
-    floating note right: Tiqr\nwebauthn\nAuzureMFA
-    :Send SAML AuthnRequest to GSSP]
-    :GSSP handles verification|
-    :Process SAML Resposne]
-    end group
-    
     endswitch
-}
-
-
-if (2nd factory verified?) then (no)
-    stop
-else (yes)
-    if (Is email verification enabled?) then (yes)
-    note right: Email verification can be\ndisabled per institution
-        partition "Email verification" {            
-        :Send email verification email]
-        :User opens link in verifiaction email|
-        if (Email verified?) then (yes)
-        else (no)
-            stop
-        endif
-        }
-    else (no)    
-    endif
-    
-endif
-:Send registration code and instructions by email]
-:Show registration code and instructions;
-detach
+    :Add **SecondFactorNotVettedEvent** (?)/
+    :Token **Active**|
+    end group
+ case ()
+     group Use recovery token to activate token
+     if (User has >= 1 active recovery tokens?) then (no)
+        stop
+     endif
+     :User selects recovery token to use;
+     :Authenticate selected recovery method]
+     if (Authentication successfull?) then (no)
+        stop
+     endif
+     :Add **SecondFactorVettedWithRecoveryCodeEvent** (?)/
+     :Token **Active**|
+     end group   
+endswitch
+:Send token activated email to user]
+stop
 @enduml
