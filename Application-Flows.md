@@ -11,9 +11,10 @@ The basic login sequence that dictates which flow the users enters automatically
 Second Factor Registration
 --------------------------
 
-The flow that allows the user to start the Second Factor registration process.
+All the flows that allow a user to start the Second Factor registration process and activate the Second Factor.
+Most of the user interface of this process in implemented in the Stepup-SelfService. The the user interface for the service-desk vetting is implemented in Stepup-RA.
 
-![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml&v1)
+![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml&v2)
 
 Second Factor Revocation
 ------------------------
