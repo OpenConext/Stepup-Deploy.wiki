@@ -13,7 +13,7 @@ Second Factor Registration
 
 The flow that allows the user to start the Second Factor registration process.
 
-![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml)
+![SS-2ndfactor](http://www.plantuml.com/plantuml/proxy?src=https://github.com/OpenConext/Stepup-Deploy/wiki/ApplicationFlows/SS-2ndfactor.plantuml&v1)
 
 Second Factor Revocation
 ------------------------
