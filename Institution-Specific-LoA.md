@@ -17,8 +17,8 @@ There are basically two methods for determining the LoA, which are combined usin
 1. The SP requests authentication at a specific minimal LoA
 2. On the gateway is a per SP per institution (i.e. organisation) configuration of the specific minimal LoA. A degenerated case is a minimal LoA per SP, regardless of the institution. This is the `__default__` for an SP.
 
-What makes the LoA determination more complex than we initially though is that determining the institution (organisation) that a user belongs to is not always possible, and is not always possible with the same assurance. The key ingredients are:
-- Stepup was designed to determine the institution of the user based on a SAML attribute (i.e. the `schacHomeOrganization` attribute) which may not be present during authentication to the gateway. Ommiting this attribute is a valid usecase.
+What makes the LoA determination more complex than we initially thought is that determining the institution (organisation) that a user belongs to is not always possible, and is not always possible with the same assurance. The key ingredients are:
+- Stepup was designed to determine the institution of the user based on a SAML attribute (i.e. the `schacHomeOrganization` attribute) which may not be present during authentication to the gateway. Omitting this attribute is a valid usecase.
 - Stepup uses JIT provisioning. It does not know all users.
 
 We learned that special care must be taken to ensure that the unavailability of this attribute cannot lead to bypassing a per institution LoA requirement.
