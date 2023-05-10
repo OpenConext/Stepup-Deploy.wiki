@@ -35,6 +35,8 @@ Supported parameters and values are allowed:
 * `ASSETIC=no` (default for others)
 * `ENCORE=yes` (default for stepup-tiqr, stepup-WebAuthn, stepup-demo-gssp)
 * `ENCORE=no` (default for others)
+* `COMPOSER_VERSION=1` (default)
+* `COMPOSER_VERSION=2`
 
 Description:
 
@@ -42,6 +44,7 @@ Description:
 * SYMFONY_VERSION: The symfony version used by the component
 * ENCORE: Whether to run yarn encore during build
 * ASSETIC: Whether to run composer bootstrap and assetic commands during deploy
+* COMPOSER_VERSION: The major version of composer to use during build
 
 #### PHP_VERSION
 The PHP interpreter version to be used to build/install/run the component. "56" or "72".
