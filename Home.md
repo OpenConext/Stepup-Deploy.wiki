@@ -43,6 +43,8 @@ Libraries that are used by the [Stepup Applications](#stepup-applications) and t
 - [OpenConext/Stepup-bundle](https://github.com/OpenConext/Stepup-bundle)
 - [OpenConext/Stepup-u2f-bundle](https://github.com/OpenConext/Stepup-u2f-bundle)
 - [SURFnet/yubikey-api-client-bundle](https://github.com/SURFnet/yubikey-api-client-bundle)
+
+__Abandoned__
 - [SURFnet/messagebird-api-client-bundle](https://github.com/SURFnet/messagebird-api-client-bundle)
 
 
